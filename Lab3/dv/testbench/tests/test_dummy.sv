@@ -8,9 +8,13 @@ class test_dummy extends base_test;
   task run_phase(uvm_phase phase);
     phase.raise_objection(this);
     `uvm_info(get_name(), "  ** TEST **", UVM_LOW)
-
-	#100us;
+    wait_unreset();
+    `uvm_info(get_name(), "Reset free", UVM_LOW)
+	  #100us;
     
- 	phase.drop_objection(this);
+ 	  phase.drop_objection(this);
   endtask
+
+
+
 endclass : test_dummy

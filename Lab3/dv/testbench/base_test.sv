@@ -14,4 +14,8 @@ class base_test extends uvm_test;
     env = environment::type_id::create("env", this);
   endfunction
   
+  task wait_unreset();
+    @(posedge env.dut_vif.reset_n);
+  endtask
+
 endclass

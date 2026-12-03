@@ -1,9 +1,9 @@
-//`include "agent_i2c.sv"
+`include "agent_adc.sv"
 
 class environment extends uvm_env;  
   `uvm_component_utils(environment)
   
-  //i2c_agent i2c_agt;
+  adc_agent adc_agt;
   //other agents
 
   virtual dut_if dut_vif;
@@ -13,11 +13,11 @@ class environment extends uvm_env;
   endfunction
 	
   function void build_phase(uvm_phase phase);
-    //i2c_agt = i2c_agent::type_id::create("i2c_agt", this);  //for system-level only
+    adc_agt = adc_agent::type_id::create("adc_agt", this); 
 
   endfunction
 
   function void connect_phase(uvm_phase phase);
-    //interface from database?
+    uvm_config_db #(virtual dut_if)::get(this,"", "dut_vif", dut_vif);
   endfunction
 endclass : environment

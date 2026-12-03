@@ -38,7 +38,7 @@ module top;
   end
   
   initial begin
-    //interface to database
+    uvm_config_db #(virtual dut_if)::set( null, "*", "dut_vif", dut_if);
     run_test(); //+UVM_TESTNAME=test_i2c_write
   end
     
