@@ -12,7 +12,7 @@ class adc_driver extends uvm_driver #(adc_transaction);
     endfunction : new
 
     function void connect_phase(uvm_phase phase);
-        uvm_config_db #(virtual dut_if)::get(this,"", "dut_vif", dut_vif); 
+        assert(uvm_config_db #(virtual dut_if)::get(this,"", "dut_vif", dut_vif)); 
     endfunction : connect_phase
 
     task run_phase(uvm_phase phase);
@@ -22,6 +22,8 @@ class adc_driver extends uvm_driver #(adc_transaction);
             fork
                 forever begin
                     seq_item_port.get_next_item(req);
+                    `uvm_info("DRV", $sformatf("Generando %s", req.sig_type.name()), UVM_LOW);
+
 
                     case(req.sig_type)
                         SIG_STATIC: static_signal(req);

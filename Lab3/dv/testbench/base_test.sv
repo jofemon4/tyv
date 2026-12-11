@@ -18,4 +18,7 @@ class base_test extends uvm_test;
     @(posedge env.dut_vif.reset_n);
   endtask
 
+  function void end_of_elaboration_phase(uvm_phase phase);
+    uvm_top.print_topology();
+  endfunction
 endclass

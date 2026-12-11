@@ -16,7 +16,7 @@ class adc_monitor extends uvm_monitor;
     endfunction: build_phase
 
     function void connect_phase(uvm_phase phase);
-        uvm_config_db #(virtual dut_if)::get(this,"", "dut_vif", dut_vif);
+        assert(uvm_config_db #(virtual dut_if)::get(this,"", "dut_vif", dut_vif));
     endfunction: connect_phase
 
     task run_phase(uvm_phase phase);
