@@ -14,13 +14,13 @@ class adc_transaction extends uvm_sequence_item;
     rand real sine_frec_khz;
 
     constraint c_dur {dur_ns inside {[100:5000]};}
-    constraint c_volts { static_mv      inside {[0:1000]};
-                         ramp_init_mv   inside {[0:1000]};
-                         ramp_finish_mv inside {[0:1000]};
-                         sine_offset_mv inside {[0:1000]};
-                         sine_amp_mv    inside {[0:500]};
-                         sine_offset_mv + sine_amp_mv <= 1000;
-                         sine_offset_mv - sine_amp_mv >= 0; }
+    constraint c_volts { soft static_mv      inside {[0:1000]};
+                         soft ramp_init_mv   inside {[0:1000]};
+                         soft ramp_finish_mv inside {[0:1000]};
+                         soft sine_offset_mv inside {[0:1000]};
+                         soft sine_amp_mv    inside {[0:500]};
+                         soft sine_offset_mv + sine_amp_mv <= 1000;
+                         soft sine_offset_mv - sine_amp_mv >= 0; }
     constraint c_frec { sine_frec_khz inside {[100:5000]};}
 
     `uvm_object_utils_begin(adc_transaction)

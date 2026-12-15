@@ -5,3 +5,5 @@
 `include "test_dummy.sv"
 
 `include "fixed_conversion_test.sv"
+
+`include "conversion_test.sv"

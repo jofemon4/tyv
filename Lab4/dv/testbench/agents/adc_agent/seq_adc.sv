@@ -47,4 +47,44 @@ class adc_static_seq extends uvm_sequence #(adc_transaction);
     endtask
 endclass : adc_static_seq
 
+class adc_ramp_seq extends uvm_sequence #(adc_transaction);
+    `uvm_object_utils(adc_ramp_seq);
+
+    function new(string name = "adc_ramp_seq");
+        super.new(name);
+    endfunction
+
+    int dur_ns = 3000;
+    int init_mv = 0;
+    int finish_mv = 1000;
+
+    virtual task body();
+        `uvm_do_with(req, { req.sig_type == SIG_RAMP;
+                            req.ramp_init_mv == local::init_mv;
+                            req.ramp_finish_mv == local::finish_mv;
+                            req.dur_ns == local::dur_ns;})
+    endtask
+endclass : adc_ramp_seq
+
+class adc_sine_seq extends uvm_sequence #(adc_transaction);
+    `uvm_object_utils(adc_sine_seq);
+
+    function new(string name = "adc_sine_seq");
+        super.new(name);
+    endfunction
+
+    int dur_ns = 3000;
+    int offset_mv = 500;
+    int amp_mv = 200;
+    int frec_khz = 1000;
+
+    virtual task body();
+        `uvm_do_with(req, { req.sig_type == SIG_SINE;
+                            req.dur_ns == local::dur_ns;
+                            req.sine_offset_mv == local::offset_mv;
+                            req.sine_amp_mv == local::amp_mv;
+                            req.sine_frec_khz == local::frec_khz;})
+    endtask
+endclass : adc_sine_seq
+
 `endif // _ADC_SEQ

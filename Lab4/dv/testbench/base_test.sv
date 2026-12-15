@@ -18,6 +18,11 @@ class base_test extends uvm_test;
     @(posedge env.dut_vif.reset_n);
   endtask
 
+  task set_vref(real v);
+    env.dut_vif.v_ref = v;
+    `uvm_info("BASE", $sformatf("v_ref = %0.03f V", v), UVM_LOW)
+  endtask : set_vref
+
   function void end_of_elaboration_phase(uvm_phase phase);
     uvm_top.print_topology();
   endfunction
