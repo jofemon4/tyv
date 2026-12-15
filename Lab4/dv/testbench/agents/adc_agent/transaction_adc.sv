@@ -4,24 +4,34 @@
 typedef enum {SIG_STATIC, SIG_RAMP, SIG_SINE} sig_type_e;
 
 class adc_transaction extends uvm_sequence_item;
-    sig_type_e sig_type;
-    int dur_ns;
-    real static_v;
-    real ramp_init;
-    real ramp_finish;
-    real sine_amp;
-    real sine_offset;
-    real sine_frec;
+    rand sig_type_e sig_type;
+    rand int dur_ns;
+    rand real static_mv;
+    rand real ramp_init_mv;
+    rand real ramp_finish_mv;
+    rand real sine_amp_mv;
+    rand real sine_offset_mv;
+    rand real sine_frec_khz;
+
+    constraint c_dur {dur_ns inside {[100:5000]};}
+    constraint c_volts { static_mv      inside {[0:1000]};
+                         ramp_init_mv   inside {[0:1000]};
+                         ramp_finish_mv inside {[0:1000]};
+                         sine_offset_mv inside {[0:1000]};
+                         sine_amp_mv    inside {[0:500]};
+                         sine_offset_mv + sine_amp_mv <= 1000;
+                         sine_offset_mv - sine_amp_mv >= 0; }
+    constraint c_frec { sine_frec_khz inside {[100:5000]};}
 
     `uvm_object_utils_begin(adc_transaction)
         `uvm_field_enum(sig_type_e, sig_type, UVM_ALL_ON)
         `uvm_field_int(dur_ns, UVM_ALL_ON)
-        `uvm_field_real(static_v, UVM_ALL_ON)
-        `uvm_field_real(ramp_init, UVM_ALL_ON)
-        `uvm_field_real(ramp_finish, UVM_ALL_ON)
-        `uvm_field_real(sine_amp, UVM_ALL_ON)
-        `uvm_field_real(sine_offset, UVM_ALL_ON)
-        `uvm_field_real(sine_frec, UVM_ALL_ON)
+        `uvm_field_real(static_mv, UVM_ALL_ON)
+        `uvm_field_real(ramp_init_mv, UVM_ALL_ON)
+        `uvm_field_real(ramp_finish_mv, UVM_ALL_ON)
+        `uvm_field_real(sine_amp_mv, UVM_ALL_ON)
+        `uvm_field_real(sine_offset_mv, UVM_ALL_ON)
+        `uvm_field_real(sine_frec_khz, UVM_ALL_ON)
     `uvm_object_utils_end
 
     function new(string name = "");

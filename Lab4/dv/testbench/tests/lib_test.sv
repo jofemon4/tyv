@@ -3,3 +3,5 @@
 `include "seq_adc.sv"
 
 `include "test_dummy.sv"
+
+`include "fixed_conversion_test.sv"

@@ -10,34 +10,41 @@ class adc_basic_seq extends uvm_sequence #(adc_transaction);
         super.new(name);
     endfunction
 
-    task body();
-        adc_transaction tr;
+    virtual task body();
+        `uvm_info(get_type_name(), "adc_basic_seq started", UVM_LOW)
 
-        // Static voltage
-        tr = adc_transaction::type_id::create("tr");
-        start_item(tr);
-        tr.sig_type = SIG_STATIC;
-        tr.dur_ns = 3000;
-        tr.static_v = 0.5;
-        finish_item(tr);
-        // Ramp
-        tr = adc_transaction::type_id::create("tr");
-        start_item(tr);
-        tr.sig_type = SIG_RAMP;
-        tr.dur_ns = 3000;
-        tr.ramp_init = 0;
-        tr.ramp_finish = 1;
-        finish_item(tr);
-        // Sine
-        tr = adc_transaction::type_id::create("tr");
-        start_item(tr);
-        tr.sig_type = SIG_SINE;
-        tr.dur_ns = 3000;
-        tr.sine_amp = 0.2;
-        tr.sine_offset = 0.5;
-        tr.sine_frec = 1e6;
-        finish_item(tr);
+        `uvm_do_with(req, { req.sig_type == SIG_STATIC;
+                            req.dur_ns == 3000;
+                            req.static_mv == 500;})
+
+        `uvm_do_with(req, { req.sig_type == SIG_RAMP;
+                            req.dur_ns == 3000;
+                            req.ramp_init_mv == 0;
+                            req.ramp_finish_mv == 1000;})
+        
+        `uvm_do_with(req, { req.sig_type == SIG_SINE;
+                            req.dur_ns == 3000;
+                            req.sine_amp_mv == 200;
+                            req.sine_offset_mv == 500;
+                            req.sine_frec_khz == 1000;})
     endtask : body
 endclass : adc_basic_seq
+
+class adc_static_seq extends uvm_sequence #(adc_transaction);
+    `uvm_object_utils(adc_static_seq);
+
+    function new(string name = "adc_static_seq");
+        super.new(name);
+    endfunction
+
+    int level_mv = 500;
+    int dur_ns = 200;
+
+    virtual task body();
+        `uvm_do_with(req, { req.sig_type == SIG_STATIC;
+                            req.static_mv == local::level_mv;
+                            req.dur_ns == local::dur_ns;})
+    endtask
+endclass : adc_static_seq
 
 `endif // _ADC_SEQ

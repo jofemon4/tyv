@@ -1,4 +1,5 @@
 `include "agent_adc.sv"
+`include "adc_ref_model.sv"
 
 class environment extends uvm_env;  
   `uvm_component_utils(environment)
