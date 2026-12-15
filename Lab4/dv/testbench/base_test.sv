@@ -23,6 +23,11 @@ class base_test extends uvm_test;
     `uvm_info("BASE", $sformatf("v_ref = %0.03f V", v), UVM_LOW)
   endtask : set_vref
 
+  task set_enable(bit e);
+    env.dut_vif.enable = e;
+    `uvm_info("BASE", $sformatf("enable = %0d", e), UVM_LOW)
+  endtask
+
   function void end_of_elaboration_phase(uvm_phase phase);
     uvm_top.print_topology();
   endfunction

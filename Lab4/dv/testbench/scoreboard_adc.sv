@@ -19,6 +19,10 @@ class adc_scoreboard extends uvm_scoreboard;
 
     function void build_phase(uvm_phase phase);
         item_imp = new("item_imp", this);
+        if($test$plusargs("ADC_DELAY")) begin
+            buffer = 1;
+            `uvm_info("SCB", "Modo ADC_DELAY: buffer = 1 muestra", UVM_LOW)
+        end
     endfunction
 
     function void write(adc_mon_tr tr);

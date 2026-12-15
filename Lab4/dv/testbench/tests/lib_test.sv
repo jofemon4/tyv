@@ -7,3 +7,7 @@
 `include "fixed_conversion_test.sv"
 
 `include "conversion_test.sv"
+
+`include "enable_test.sv"
+
+`include "delay_test.sv"
