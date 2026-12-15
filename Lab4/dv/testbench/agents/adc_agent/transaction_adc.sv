@@ -41,10 +41,12 @@ endclass : adc_transaction
 
 class adc_mon_tr extends uvm_sequence_item;
     real v_in;
+    real v_ref;
     logic [`ADC_NLEVELS-1:0] adc_q;
 
     `uvm_object_utils_begin(adc_mon_tr)
         `uvm_field_real(v_in, UVM_ALL_ON)
+        `uvm_field_real(v_ref, UVM_ALL_ON)
         `uvm_field_int(adc_q, UVM_ALL_ON)
     `uvm_object_utils_end
 
