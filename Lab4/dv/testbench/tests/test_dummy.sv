@@ -13,7 +13,7 @@ class test_dummy extends base_test;
     `uvm_info(get_name(), "Reset free", UVM_LOW)
     seq = adc_basic_seq::type_id::create("seq");
     seq.start(env.adc_agt.m_sequencer);
-	  #100us;
+	  #1us;
  	  phase.drop_objection(this);
   endtask
 
