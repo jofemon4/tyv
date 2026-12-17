@@ -1,14 +1,19 @@
 `ifndef _ADC_SCB
 `define _ADC_SCB
 
+`uvm_analysis_imp_decl(_in)
+`uvm_analysis_imp_decl(_out)
+
 class adc_scoreboard extends uvm_scoreboard;
     `uvm_component_utils(adc_scoreboard)
 
-    uvm_analysis_imp #(adc_mon_tr, adc_scoreboard) item_imp;
+    uvm_analysis_imp_in #(adc_mon_tr, adc_scoreboard) in_imp;
+    uvm_analysis_imp_out #(adc_mon_tr, adc_scoreboard) out_imp;
 
+    int clk = 10;
     int buffer = 2;
-    real vin_q[$];
-    real vref_q[$];
+    real vin_at[time];
+    real vref_at[time];
 
     int n_checked = 0;
     int n_errors = 0;
@@ -18,32 +23,35 @@ class adc_scoreboard extends uvm_scoreboard;
     endfunction
 
     function void build_phase(uvm_phase phase);
-        item_imp = new("item_imp", this);
+        in_imp = new("in_imp", this);
+        out_imp = new("out_imp", this);
         if($test$plusargs("ADC_DELAY")) begin
-            buffer = 1;
-            `uvm_info("SCB", "Modo ADC_DELAY: buffer = 1 muestra", UVM_LOW)
+            buffer = `ADC_NLEVELS + 1;
+            `uvm_info("SCB", $sformatf("Modo ADC_DELAY: buffer = %0d ciclos", buffer), UVM_LOW)
         end
     endfunction
 
-    function void write(adc_mon_tr tr);
-        real v_in_old, v_ref_old;
+    function void write_in(adc_mon_tr tr);
+        vin_at[tr.t] = tr.v_in;
+        vref_at[tr.t] = tr.v_ref;
+    endfunction
+
+    function void write_out(adc_mon_tr tr);
+        time t_in;
         int exp_code;
         
-        vin_q.push_back(tr.v_in);
-        vref_q.push_back(tr.v_ref);
+        t_in = tr.t - buffer * clk;                   
 
-        if (vin_q.size() > buffer) begin
-            v_in_old = vin_q.pop_front();
-            v_ref_old = vref_q.pop_front();
+        if (!vin_at.exists(t_in)) begin     
+            `uvm_warning("SCB", $sformatf("Sin entrada para la salida de t=%0t", tr.t))
+            return;
+        end
 
-
-            exp_code = expected_code(v_in_old, v_ref_old);
-            n_checked++;
-
-            if(tr.adc_q != exp_code) begin
-                n_errors++;
-                `uvm_error("SCB", $sformatf("v_in=%0.3f V: adc_q=%0d, esperando=%0d", v_in_old, tr.adc_q, exp_code))
-            end
+        exp_code = expected_code(vin_at[t_in], vref_at[t_in]);
+        n_checked++;
+        if (tr.adc_q != exp_code) begin
+            n_errors++;
+            `uvm_error("SCB", $sformatf("v_in=%0.3f V: adc_q=%0d, esperado=%0d", vin_at[t_in], tr.adc_q, exp_code))
         end
     endfunction
 

@@ -27,8 +27,8 @@ class adc_monitor extends uvm_monitor;
                 @(posedge dut_vif.clk);
                 if(dut_vif.data_ready == 1) begin
                     tr = new();
-                    tr.v_in = dut_vif.v_in;
-                    tr.v_ref = dut_vif.v_ref;
+                    tr.is_out = 1;
+                    tr.t = $time;
                     tr.adc_q = dut_vif.adc_q;
                     port.write(tr);
                 end

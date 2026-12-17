@@ -1,0 +1,8 @@
+[INFO ] 2026-12-11 14:39:54 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 33463
+[INFO ] 2026-12-11 14:41:55 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 33781
+[INFO ] 2026-12-15 14:04:06 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 37765
+[INFO ] 2026-12-15 15:14:27 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 42817
+[INFO ] 2026-12-17 14:06:01 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 34007
+[INFO ] 2026-12-17 14:33:11 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 42637
+[INFO ] 2026-12-17 14:34:35 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 32915
+[ERROR] 2026-12-17 14:34:35 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool-1] - Merge output directory cov_work/scope/all already exists. Either specify a different name for the output directory, or use the -overwrite option to overwrite the existing output directory.	   

@@ -19,11 +19,13 @@ class base_test extends uvm_test;
   endtask
 
   task set_vref(real v);
+    @(negedge env.dut_vif.clk);
     env.dut_vif.v_ref = v;
     `uvm_info("BASE", $sformatf("v_ref = %0.03f V", v), UVM_LOW)
   endtask : set_vref
 
   task set_enable(bit e);
+    @(negedge env.dut_vif.clk);
     env.dut_vif.enable = e;
     `uvm_info("BASE", $sformatf("enable = %0d", e), UVM_LOW)
   endtask
