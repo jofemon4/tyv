@@ -30,6 +30,12 @@ class base_test extends uvm_test;
     `uvm_info("BASE", $sformatf("enable = %0d", e), UVM_LOW)
   endtask
 
+  task set_reset(bit r);
+   @(negedge env.dut_vif.clk);
+   env.dut_vif.reset_n = r;
+   `uvm_info("BASE", $sformatf("reset = %0d", r), UVM_LOW) 
+  endtask : set_reset
+
   function void end_of_elaboration_phase(uvm_phase phase);
     uvm_top.print_topology();
   endfunction

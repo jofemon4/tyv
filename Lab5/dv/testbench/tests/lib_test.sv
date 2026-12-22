@@ -11,3 +11,5 @@
 `include "enable_test.sv"
 
 `include "delay_test.sv"
+
+`include "reset_test.sv"

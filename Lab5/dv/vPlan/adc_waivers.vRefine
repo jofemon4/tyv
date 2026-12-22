@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<refinement-file-root>
+  <information comment-version="2" creation-time="Tue 22 Dec 2026 19:14:26 CET" creator="mamic10" csCheck="true" save-ref-method="seq" tool-version="Cadence Verisium Manager23.03" rules-signature-c="7278fb23a683f5046467a776c192e54">
+    <ucm-files>
+      <ucm-file domain="icc" modelCheckSum="718617945" path="icc_2ad53d59_0150a24d.ucm(merged)"></ucm-file>
+    </ucm-files>
+    <ccf-files></ccf-files>
+  </information>
+  <rules>
+    <rule ccType="inst" domain="icc" entityName="top/dut/use_delay" entityType="toggle" excTime="1797961285" name="exclude" reviewer="1" user="0" vscope="default"></rule>
+    <rule ccType="inst" ccfFlagsMask="448-42" domain="icc" entityName="top/dut/1/1/2" entityType="min-term" excTime="1797961409" file="2" im-checksum="803591651" line="36" name="exclude" reviewer="1" text="(v_zero &lt; v_in) &amp;&amp; (v_in &lt; v_ref)" ung="0" user="0" vscope="default"></rule>
+  </rules>
+  <cache-map>
+    <cache-entry key="0" value="mamic10"></cache-entry>
+    <cache-entry key="1" value="unknown"></cache-entry>
+    <cache-entry key="2" value="/exports/home/mamic10/tyv/Lab5/dv/testbench/models/adc_dms_model.sv"></cache-entry>
+  </cache-map>
+</refinement-file-root>
