@@ -48,7 +48,7 @@ class adc_driver extends uvm_driver #(adc_transaction);
   task ramp_signal(adc_transaction req);
     int n_ciclos = req.dur_ns / clk_ns;
     for (int i = 0; i < n_ciclos; i++) begin
-        dut_vif.v_in = req.ramp_init_mv + (req.ramp_finish_mv - req.ramp_init_mv) * real'(i) / n_ciclos / 1000.0;
+        dut_vif.v_in = (req.ramp_init_mv + (req.ramp_finish_mv - req.ramp_init_mv) * real'(i) / n_ciclos) / 1000.0;
         @(posedge dut_vif.clk);
     end
   endtask: ramp_signal
