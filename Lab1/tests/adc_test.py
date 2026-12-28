@@ -11,7 +11,7 @@ BAUDIOS = 115200
 V_INICIO = 0.0
 V_FIN = 5.0
 PASO_V = 0.01
-TIEMPO_ESTABILIZACION = 0.5  # Tus 2 segundos de pausa física
+TIEMPO_ESTABILIZACION = 0.5  # s de espera en cada punto
 NOMBRE_CSV = "medidas_adc_arduino.csv"
 
 print("Inicializando recursos...")

@@ -8,11 +8,11 @@ import serial
 import matplotlib.pyplot as plt
 
 RIGOL_RESOURCE = "USB0::0x0400::0x09C4::DG1D182202731::INSTR"
-SERIAL_PORT = "COM3"  # Puerto COM3 del Arduino[cite: 3, 5]
-BAUD_RATE = 115200  # Velocidad serie de 115200 baudios[cite: 3, 5]
+SERIAL_PORT = "COM3"  # Puerto COM3 del Arduino
+BAUD_RATE = 115200  # Velocidad serie de 115200 baudios
 
-SINE_AMPLITUDE_VPP = 2.0  # 2.0 Vpp dentro del rango unipolar de 0 a 5 V[cite: 3]
-SINE_OFFSET_VDC = 2.5  # Centrado en 2.5 V con Vref = Vcc = 5 V[cite: 2]
+SINE_AMPLITUDE_VPP = 2.0  # 2.0 Vpp dentro del rango unipolar de 0 a 5 V
+SINE_OFFSET_VDC = 2.5  # Centrado en 2.5 V con Vref = Vcc = 5 V
 
 # Frecuencias de barrido [Hz] (ajusta el rango superior según tu prescaler y Fs)
 FREQUENCIES_HZ = np.geomspace(100, 2500000, num=200)
@@ -20,8 +20,8 @@ FREQUENCIES_HZ = np.geomspace(100, 2500000, num=200)
 BURSTS_PER_FREQ = 4  # Ráfagas por frecuencia (ej. 4 * 500 = 2000 muestras por paso)
 BURST_SIZE = 500
 
-VREF = 5.0  # Referencia de tensión del ADC (Vcc = 5 V)[cite: 2]
-ADC_MAX_CODE = 1023.0  # Salida de 10 bits (0 a 1023)[cite: 3]
+VREF = 5.0  # Referencia de tensión del ADC (Vcc = 5 V)
+ADC_MAX_CODE = 1023.0  # Salida de 10 bits (0 a 1023)
 
 
 def safe_write(inst, cmd, delay=0.05):
@@ -97,15 +97,15 @@ def main():
         rigol.read_termination = "\n"
 
         safe_write(rigol, "*CLS", 0.1)
-        safe_write(rigol, "OUTP OFF", 0.05)  # Deshabilita salida al configurar[cite: 25, 48]
-        safe_write(rigol, "OUTP:LOAD INF", 0.05)  # Alta impedancia de carga[cite: 48]
-        safe_write(rigol, "VOLT:UNIT VPP", 0.05)  # Unidad en Vpp[cite: 20, 44]
+        safe_write(rigol, "OUTP OFF", 0.05)  # Deshabilita salida al configurar
+        safe_write(rigol, "OUTP:LOAD INF", 0.05)  # Alta impedancia de carga
+        safe_write(rigol, "VOLT:UNIT VPP", 0.05)  # Unidad en Vpp
         safe_write(
             rigol,
             f"APPL:SIN {FREQUENCIES_HZ[0]:.2f},{SINE_AMPLITUDE_VPP},{SINE_OFFSET_VDC}",
             0.1,
-        )  # Senoidal en CH1 con frecuencia, amplitud y offset[cite: 26]
-        safe_write(rigol, "OUTP ON", 0.3)  # Habilita salida[cite: 25, 48]
+        )  # Senoidal en CH1 con frecuencia, amplitud y offset
+        safe_write(rigol, "OUTP ON", 0.3)  # Habilita salida
 
         ser = serial.Serial(port=SERIAL_PORT, baudrate=BAUD_RATE, timeout=0.2)
         time.sleep(2.0)
@@ -120,7 +120,7 @@ def main():
             )
 
             for freq in FREQUENCIES_HZ:
-                safe_write(rigol, f"FREQ {freq:.2f}", 0.15)  # Actualiza frecuencia en CH1[cite: 38, 39]
+                safe_write(rigol, f"FREQ {freq:.2f}", 0.15)  # Actualiza frecuencia en CH1
 
                 freq_voltages = []
                 freq_fs = []
@@ -167,7 +167,7 @@ def main():
         fig, ax = plt.subplots(figsize=(8, 5))
         ax.semilogx(freqs / 1e3, gain_db, marker="o", lw=1.2)
         ax.axhline(-3.0, color="r", linestyle="--", lw=1, label="-3 dB (0.707x)")
-        # Referencia de mitad de tensión indicada en la guía de práctica (0.5x = -6.02 dB)[cite: 8]
+        # Referencia de mitad de tensión indicada en la guía de práctica (0.5x = -6.02 dB)
         ax.axhline(20.0 * np.log10(0.5), color="g", linestyle=":", lw=1, label="0.5x (-6.02 dB)")
         ax.set_title("Respuesta en frecuencia del ADC (barrido senoidal)")
         ax.set_xlabel("Frecuencia [kHz]")
@@ -179,7 +179,7 @@ def main():
 
     finally:
         if rigol is not None:
-            safe_write(rigol, "OUTP OFF", 0.05)  # Deshabilita salida al cerrar[cite: 7, 48]
+            safe_write(rigol, "OUTP OFF", 0.05)  # Deshabilita salida al cerrar
             try:
                 rigol.close()
             except Exception:
