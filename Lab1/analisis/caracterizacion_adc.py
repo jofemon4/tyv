@@ -254,15 +254,15 @@ def ajusta_senoide(y, f, fs):
     return mejor                                # (residuo, amplitud de pico)
 
 
-F_RUIDO_MAX = 300      # Hz: por encima el residuo crece por el jitter de muestreo
+F_RUIDO_MAX = 300      # Hz: por encima el residuo crece por el error de frecuencia del ajuste
 
 
 def analisis_ruido(df):
     # Se ajustan todas las ráfagas hasta 2 kHz para ver cómo cambia el
     # residuo con la frecuencia, pero el ruido se calcula solo con las
-    # de f <= 300 Hz. Por encima, el residuo crece porque el Arduino no
-    # muestrea a intervalos perfectamente iguales (jitter: interrupciones
-    # del timer, analogRead en bucle...) y eso no es ruido del ADC.
+    # de f <= 300 Hz. Por encima, el residuo crece sobre todo porque la
+    # frecuencia se busca en pasos del 0,025 % y la real difiere ~0,01 % de
+    # la nominal: es un error del ajuste, no ruido del ADC.
     lentas = df[df["freq_hz"] <= 2e3]
     residuos, amplitudes, por_freq = [], [], []
     for _, g in lentas.groupby(["fichero", "freq_hz", "burst_idx"]):
@@ -304,7 +304,7 @@ def analisis_ruido(df):
                 label=f"Límite usado ({F_RUIDO_MAX} Hz)")
     ax2.set(xlabel="Frecuencia de la senoide (Hz)",
             ylabel="Residuo rms por ráfaga (LSB)",
-            title="El residuo crece con f (jitter de muestreo)")
+            title="El residuo crece con f (error de frecuencia del ajuste)")
     ax2.legend()
     guardar(fig, "05_ruido.png")
     return r
